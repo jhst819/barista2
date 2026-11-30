@@ -5,7 +5,9 @@ const os = require("node:os");
 
 const PORT = Number(process.env.PORT || process.argv[2] || 3000);
 const HOST = "0.0.0.0";
-const DATA_FILE = path.join(__dirname, "orders.json");
+const DATA_DIR = process.env.DATA_DIR || __dirname;
+fs.mkdirSync(DATA_DIR, { recursive: true });
+const DATA_FILE = path.join(DATA_DIR, "orders.json");
 const MENU = [
   { id: "americano", name: "아메리카노", price: 2000, temperatures: ["HOT", "ICE"], note: "고소하고 깔끔한 커피" },
   { id: "cafe-latte", name: "카페라떼", price: 3000, temperatures: ["HOT", "ICE"], note: "에스프레소와 부드러운 우유" },

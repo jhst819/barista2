@@ -26,3 +26,15 @@
 - 기본 메뉴는 아메리카노, 카페라떼, 바닐라라떼, 초코라떼, 레몬에이드, 복숭아 아이스티입니다. 커피와 라떼는 HOT/ICE, 에이드와 아이스티는 ICE로 제공됩니다.
 
 메뉴나 가격을 바꾸려면 server.js 상단의 MENU 목록을 수정한 뒤 서버를 다시 실행하세요.
+
+## 인터넷으로 배포하기 (Render 예시)
+
+Render에 Node 웹 서비스를 만들면 서버 컴퓨터를 교실에 켜 두지 않아도 됩니다.
+
+1. Render에서 새 Web Service를 만들고 GitHub 저장소 jhst819/barista2의 main 브랜치를 연결합니다.
+2. Root Directory는 edu-cafe-kiosk, Build Command는 npm install, Start Command는 npm start로 지정합니다.
+3. 서비스에 Persistent Disk를 추가하고 Mount Path를 /var/data로 지정합니다.
+4. 환경 변수 DATA_DIR을 /var/data로 설정한 뒤 배포합니다. 앱은 주문 파일을 이 디스크의 orders.json에 저장합니다.
+5. 배포가 끝나면 Render가 제공하는 HTTPS 주소 뒤에 /?view=order를 붙여 주문 태블릿에서, /?view=kitchen을 붙여 조리 태블릿에서 엽니다.
+
+Render의 기본 파일 시스템은 서비스 재시작이나 재배포 때 초기화되므로 주문 저장용 Persistent Disk가 필요합니다. Persistent Disk 사용에는 유료 Web Service가 필요합니다. 두 화면 모두 URL에 접속할 수 있는 사용자에게 공개되며 로그인 기능은 포함되어 있지 않습니다.
